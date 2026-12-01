@@ -312,7 +312,7 @@ const SITUATIONEN = {
       text: "Die Gegenseite fordert ultimativ, dass du deine Truppen aus einer umstrittenen Stadt abziehst. Du hast deinerseits ein Ultimatum gestellt.",
       kooperieren: "Du lässt die Frist verstreichen und bietest Verhandlungen an.",
       defektieren: "Du verstärkst deine Truppen. Gibst du die Stadt auf, verlieren deine Verbündeten das Vertrauen in deinen Schutz.",
-      szene: "stadt",
+      szene: "grenze",
       unpopulaer: { blau: "kooperieren", rot: "kooperieren" },
       vorbild: "Berlin-Ultimatum Chruschtschows, 1958."
     },
@@ -412,7 +412,7 @@ const SCHLAGZEILEN = {
   },
   rot: {
     zeitung: "Sekretariat des Politbüros",
-    kontext: "Geheiminformationen aus dem Politbüro für das Staatsoberhaupt",
+    kontext: "Geheiminformationen aus dem Politbüro für den Parteichef",
     KK: ["Politbüro nimmt Annäherung an Blau zur Kenntnis", "Vorsichtige Zustimmung zum Kurs der Parteiführung"],
     KD: ["Unruhe im Politbüro: Hat Blau uns vorgeführt?", "Hardliner werfen der Parteiführung Schwäche vor"],
     DK: ["Politbüro lobt Standhaftigkeit gegenüber Blau", "Erfolg gegen Blau stärkt die Parteiführung"],
@@ -505,7 +505,7 @@ const TUTORIAL = {
   defektieren: "Unseren Roboter auf volle Kraft schalten und den Gegner zerschmettern, egal was dabei kaputtgeht.",
   szene: "roboter",
   unpopulaer: { rot: "defektieren" },
-  traum: "Alles nur ein Traum! Beide Staatsoberhäupter sind schweißgebadet aufgewacht. Riesenroboter gibt es nicht.",
+  traum: "Alles nur ein Traum! Beide Staatschefs sind schweißgebadet aufgewacht. Riesenroboter gibt es nicht.",
   schlagzeile: {
     blau: "Präsident schreckt aus Albtraum hoch: Riesenroboter zertrampelt die Hauptstadt",
     rot: "Der Genosse Parteichef hat im Schlaf „Volle Kraft!“ gerufen. Das Politbüro ist besorgt: Dabei wäre die halbe Hauptstadt zertrampelt worden."
@@ -522,7 +522,8 @@ const GLOSSAR = [
   { begriff: "Sowjetunion", formen: ["Sowjetunion", "sowjetische", "sowjetischen"], text: "Kommunistischer Staat von 1922 bis 1991 mit Russland als größtem Teil und Moskau als Hauptstadt. Abgekürzt: UdSSR." },
   { begriff: "Kooperieren", formen: ["Kooperieren", "kooperieren", "kooperiert", "Kooperation"], text: "Zusammenarbeiten. Im Spiel: auf die Gegenseite zugehen und dafür auf einen eigenen Vorteil verzichten." },
   { begriff: "Defektieren", formen: ["Defektieren", "defektieren", "defektiert", "Defektion", "Defektionen"], text: "Vom lateinischen Wort für „abfallen“. Im Spiel: sich nicht auf die Zusammenarbeit einlassen und den eigenen Vorteil auf Kosten der Gegenseite suchen." },
-  { begriff: "Staatsoberhaupt", formen: ["Staatsoberhäupter", "Staatsoberhaupt"], text: "Die ranghöchste Person eines Staates, zum Beispiel eine Präsidentin oder ein Präsident." },
+  { begriff: "Staatschef", formen: ["Staatschefs", "Staatschef"], text: "Die Person, die einen Staat führt und die wichtigsten Entscheidungen trifft. In Blau ist das der Präsident, in Rot der Parteichef." },
+  { begriff: "Parteichef", formen: ["Parteichefs", "Parteichef"], text: "Chef der regierenden Partei. In einem Staat, in dem nur eine Partei herrscht, ist der Parteichef der mächtigste Mensch im Land." },
   { begriff: "Propaganda", formen: ["Propagandashow", "Propagandakrieg", "Propaganda"], text: "Gezielte Beeinflussung der Meinung vieler Menschen, oft mit einseitigen oder falschen Informationen." },
   { begriff: "Desinformation", formen: ["Desinformation"], text: "Absichtlich verbreitete falsche Informationen, die Menschen täuschen sollen." },
   { begriff: "Boykott", formen: ["boykottierst", "Boykott"], text: "Man weigert sich bewusst, an etwas teilzunehmen oder etwas zu kaufen, um Druck auszuüben." },
@@ -702,6 +703,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .uebergabe .seitenname{display:inline-block;font-family:var(--px);font-size:clamp(44px,9vw,72px);font-weight:700;padding:6px 28px;margin:10px 0 18px;color:#fff}
 .uebergabe .seitenname.blau{background:var(--blau)}
 .uebergabe .seitenname.rot{background:var(--rot)}
+.uebergabe .tafel.geheim{box-shadow:0 0 0 4px #000,0 0 0 8px #b81e28,0 0 34px 6px rgba(255,40,40,.35)}
+.streng{font-family:var(--px);font-size:clamp(30px,6vw,46px);font-weight:700;color:#ff4d4d;letter-spacing:.04em;margin:0 0 6px;text-shadow:0 0 6px rgba(255,60,60,.9),0 0 18px rgba(255,30,30,.6);animation:streng 1.6s ease-in-out infinite;font-size-adjust:ex-height .5}
+@keyframes streng{50%{color:#ff8a8a;text-shadow:0 0 10px rgba(255,80,80,1),0 0 30px rgba(255,30,30,.85)}}
+@media (prefers-reduced-motion: reduce){.streng{animation:none}}
 /* Zug */
 .raumkopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin:18px 0 22px;color:#fff;text-shadow:0 2px 0 #000}
 .raumkopf h2{margin:0}
@@ -754,6 +759,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gl{font:inherit;color:#ffcf6e;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:3px;display:inline;line-height:inherit;text-align:inherit}
 .gl[aria-expanded=true]{background:rgba(255,207,110,.2)}
 .akte .gl,.vorbild .gl,.fragen .gl,.zeitung-b .gl,.memo-r .gl,.banner .gl{color:#8a4300}
+.vertraulich .gl,.ereignis .gl,.atom span .gl,.dvgl .dazu .gl{color:#6b2a00}
 .akte .gl[aria-expanded=true],.vorbild .gl[aria-expanded=true],.fragen .gl[aria-expanded=true]{background:rgba(138,67,0,.15)}
 .gl:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #glpop{position:absolute;z-index:60;background:#fff6dc;color:#1c1a16;padding:10px 12px;box-shadow:0 0 0 2px #1c1a16,4px 4px 0 rgba(0,0,0,.45);font:15px/1.45 var(--akte);display:grid;gap:4px}
@@ -871,6 +877,7 @@ html.ohne-webfonts .memo-r,html.ohne-webfonts .mr-stempel{font-family:"Courier N
 .summe.blau{box-shadow:inset 0 6px 0 var(--blau)}
 .summe.rot{box-shadow:inset 0 6px 0 var(--rot)}
 .summe.beide{box-shadow:inset 0 6px 0 var(--gold)}
+.summen.zaehl{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}.summen.zaehl .summe{box-shadow:inset 0 3px 0 var(--linie)}.summen.zaehl .z{font-size:clamp(26px,3.6vw,36px);margin:4px 0 2px}.summen.zaehl .klein{display:block}.summen.zaehl{margin-top:18px}.summen.zaehl+p{margin-top:-6px}
 .abschnitt{margin-top:34px}
 .zeitleiste{display:grid;gap:14px}
 .zl-phase h3{font-size:17px;color:var(--mut);margin-bottom:6px}
@@ -911,12 +918,12 @@ h1,h2,h3,.px,.btn,.chip,.st-phase,.st-uhr,.st-seite,.neu b,.mx thead th,.mx tbod
 /* Übungslage */
 .buero-wrap{max-width:1120px}
 .buero{margin-top:8px}
-.sprech{position:absolute;bottom:45%;width:20%;background:#fffdf4;color:#15151a;font-family:var(--px);font-size:clamp(12px,1.6vw,19px);line-height:1.1;padding:.4em .5em;box-shadow:0 0 0 3px #15151a,4px 4px 0 3px rgba(0,0,0,.35);z-index:2;font-size-adjust:ex-height .5}
+.sprech{position:absolute;bottom:45%;width:25%;overflow-wrap:break-word;hyphens:auto;background:#fffdf4;color:#15151a;font-family:var(--px);font-size:clamp(12px,1.6vw,19px);line-height:1.1;padding:.4em .5em;box-shadow:0 0 0 3px #15151a,4px 4px 0 3px rgba(0,0,0,.35);z-index:2;font-size-adjust:ex-height .5}
 .sprech::after{content:"";position:absolute;top:100%;width:0;height:0;border:9px solid transparent;border-top:12px solid #15151a}
 .sprech::before{content:"";position:absolute;top:calc(100% - 1px);width:0;height:0;border:6px solid transparent;border-top:9px solid #fffdf4;z-index:1}
-.sprech.b{left:2%}.sprech.b::after{left:14%}.sprech.b::before{left:calc(14% + 3px)}
-.sprech.r{right:2%}
-@media(max-width:600px){.sprech{width:23%;font-size:11px}}.sprech.r::after{right:14%}.sprech.r::before{right:calc(14% + 3px)}
+.sprech.b{left:1.5%}.sprech.b::after{left:20%}.sprech.b::before{left:calc(20% + 3px)}
+.sprech.r{right:1.5%}.sprech.r::after{right:20%}.sprech.r::before{right:calc(20% + 3px)}
+@media(max-width:600px){.sprech{width:26%;font-size:11px}}
 #tutmaske{position:absolute;left:0;top:0;z-index:30;pointer-events:none}
 .tutkarte{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(660px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:50;background:#fff6dc;color:#1c1a16;padding:14px 16px 16px;box-shadow:0 0 0 3px #1c1a16,0 0 0 7px #ffd84a,6px 8px 0 7px rgba(0,0,0,.45);font:16px/1.45 var(--akte)}
 .tutkarte .tk-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -937,6 +944,7 @@ body.tut-an{padding-bottom:var(--tk-h,240px)}
 .st-knoepfe{display:flex;gap:8px;flex-wrap:wrap}
 .regeldlg .tafel{max-width:960px;max-height:calc(100vh - 32px);overflow:auto;padding:22px}
 .regeldlg .regeln{margin-top:14px}
+@media(max-width:600px){.summen.zaehl{grid-template-columns:minmax(0,1fr);gap:8px}.summen.zaehl .summe{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 14px}.summen.zaehl .summe>.klein:first-child{flex:1}.summen.zaehl .z{margin:0;font-size:30px}.summen.zaehl .summe>.mut{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -976,10 +984,10 @@ const PHASENTEXT=[
   {intro:'Zwei Supermächte, zwei Weltanschauungen. Noch geht es um Handel, Ansehen und Geheimdienste, aber jeder Schritt wird genau beobachtet.',neu:[
     ['Druck aus dem eigenen Land','Unbeliebte Entscheidungen und Ausgenutztwerden erhöhen deinen innenpolitischen Druck. Wird er zu hoch, gibt es Proteste und Misstrauensvoten, die Punkte kosten. Nach jeder Lage zeigt dir eine Schlagzeile, wie deine Entscheidung zu Hause ankam.']]},
   {intro:'Die Konkurrenz wird gefährlicher: In vielen Teilen der Welt kämpfen Verbündete beider Seiten gegeneinander.',neu:[
-    ['Das Rote Telefon','Eine direkte Leitung verbindet beide Staatsoberhäupter. Bei jeder Entscheidung darfst du eine kurze Nachricht schicken. Die Gegenseite liest sie vor der nächsten Lage. Nachrichten sind unverbindlich.'],
+    ['Das Rote Telefon','Eine direkte Leitung verbindet beide Staatschefs. Bei jeder Entscheidung darfst du eine kurze Nachricht schicken. Die Gegenseite liest sie vor der nächsten Lage. Nachrichten sind unverbindlich.'],
     ['Der Atomknopf','Zeigt die Weltuntergangsuhr '+E.atomFreigabe+' Minuten oder weniger, kannst du einen Atomschlag befehlen. Das Spiel endet dann sofort, und beide Seiten verlieren alle Punkte.']]},
   {intro:'Jetzt geht es um alles: Raketen, Ultimaten, höchste Alarmbereitschaft. Wer nachgibt, wirkt schwach. Wer nie nachgibt, riskiert den Untergang.',neu:[
-    ['Die Bevölkerung fordert Sicherheit','Der innenpolitische Druck ist ab jetzt scharf. Erreicht er '+E.druck.grenze+', wirst du als Staatsoberhaupt abgesetzt: '+E.druck.abzug+' Punkte Abzug, dein Nachfolger übernimmt. Gemeinsame Kooperation beruhigt die Bevölkerung jetzt nicht mehr.']]}
+    ['Die Bevölkerung fordert Sicherheit','Der innenpolitische Druck ist ab jetzt scharf. Erreicht er '+E.druck.grenze+', wirst du abgesetzt: '+E.druck.abzug+' Punkte Abzug, dein Nachfolger übernimmt. Gemeinsame Kooperation beruhigt die Bevölkerung jetzt nicht mehr.']]}
 ];
 const ICO={
   K:["ww..........ww","www........www",".wwww.ww.wwww.","..wwwwwwwwww..","..ww.wwwww.w..","...wwwwwwww...","....wwwwww...."],
@@ -1026,7 +1034,7 @@ const sichern=()=>{if(typeof S.serie!=='object'||!S.serie)S.serie={blau:0,rot:0}
 const erzwungen=s=>!!(S.hardliner&&S.hardliner[s]==='bereit'&&akt().typ!=='fehlalarm');
 function aufloesen(){
   const sit=akt(),p=S.phase,b=S.wahl.blau,r=S.wahl.rot;
-  const e={phase:p,nr:S.verlauf.length+1,titel:sit.titel,typ:sit.typ,wahl:{blau:b,rot:r},pkt:{blau:0,rot:0},uhrDelta:0,druckDelta:{blau:0,rot:0},abgesetzt:[],nachricht:{blau:S.nachricht.blau||null,rot:S.nachricht.rot||null},vorbild:sit.vorbild||''};
+  const e={phase:p,nr:S.verlauf.length+1,titel:sit.titel,typ:sit.typ,wahl:{blau:b,rot:r},pkt:{blau:0,rot:0},uhrDelta:0,druckDelta:{blau:0,rot:0},abgesetzt:[],nachricht:{blau:S.nachricht.blau||null,rot:S.nachricht.rot||null},vorbild:sit.vorbild||'',idx:S.idx};
   const vernichten=grund=>{S.vorEnde={...S.punkte};S.punkte={blau:0,rot:0};S.ende=grund};
   if(b==='A'||r==='A'){vernichten('atom')}
   else if(sit.typ==='fehlalarm'){if(b==='D'||r==='D')vernichten('gegenschlag');else S.ende='frieden'}
@@ -1069,7 +1077,8 @@ function aufloesen(){
   S.wahl={};S.nachricht={};
 }
 function weiter(){
-  if(S.ende){S.screen='ende';return}
+  if(S.tarn&&S.tarn.stufe==='alarm-erg'&&S.ende==='frieden'){S.tarn.stufe='tarn-erg';S.zeige=S.verlauf.length-2;S.anim=S.tarn.anim||null;S.screen='ergebnis';return}
+  if(S.ende){S.zeige=null;S.screen='ende';return}
   S.runde++;S.idx++;
   if(S.idx>=S.reihen[S.phase].length){S.phase++;S.idx=0;S.screen='phase';return}
   zurLage();
@@ -1087,7 +1096,7 @@ const uhrBlock=()=>`<div class="st-uhr ${S.uhr<=E.atomFreigabe?'knapp':''}">${uh
 function druckBar(s,gross){let h='';for(let i=1;i<=E.druck.grenze;i++)h+=`<span class="${i<=S.druck[s]?'an':''} ${i===E.druck.grenze?'grenze':''}"></span>`;return `<div class="druck ${s} ${gross?'gross':''}" role="img" aria-label="${SEITE[s].druck}: ${S.druck[s]} von ${E.druck.grenze}">${h}</div>`}
 function status(){
   const sit=S.reihen[S.phase]&&akt();
-  const lage=S.tut?'Übungslage':S.screen==='phase'?'Lagebesprechung':(sit&&sit.typ==='fehlalarm'?'Eilmeldung':'Lage '+(S.idx+1));
+  const lage=S.tut?'Übungslage':S.screen==='phase'?'Lagebesprechung':(sit&&sit.typ==='fehlalarm'?'Lage '+S.idx:'Lage '+(S.idx+1));
   const seite=s=>`<div class="st-seite ${s}"><div class="n"><i>${SEITE[s].name}</i>${S.solo&&S.solo.computer===s?' <i class="cpu">Computer</i>':''} ${S.punkte[s]} Pkt.</div><div class="st-druck" title="Innenpolitischer Druck (${SEITE[s].druck}): ${S.druck[s]} von ${E.druck.grenze}">${ico('U')}${druckBar(s)}<span>Druck</span></div></div>`;
   return `<header class="status"><div class="st-phase">Phase ${Math.min(S.phase+1,3)} · ${lage}<small>${esc(PHASEN[Math.min(S.phase,2)].name)}</small></div>${uhrBlock()}<div class="st-seiten">${seite('blau')}${seite('rot')}</div><div class="st-knoepfe"><button class="btn leise" data-act="regeln">Regeln</button><button class="btn leise" data-act="abbrechen">Beenden</button></div></header>`;
 }
@@ -1108,7 +1117,7 @@ function vStart(){
     fort=`<div class="fortsetzen"><div><b class="px">${g.S.ende?'Abgeschlossenes Spiel':'Gespeichertes Spiel'}</b><span>${g.S.ende?'Auswertung':'Phase '+(g.S.phase+1)+', nach Lage '+g.S.verlauf.length}${L?' · '+esc(L.name):''}${g.S.solo?' · Einzelspieler':''} · gespeichert am ${z}</span></div><button class="btn" data-act="fortsetzen">${g.S.ende?'Auswertung öffnen':'Fortsetzen'}</button></div>`}
   const solo=gewaehlterModus==='solo',mail=esc(FEEDBACK_MAIL);
   const seiten=solo?`<fieldset class="wahlgruppe"><legend class="px">Deine Seite</legend><div class="reihe"><button class="wahl seite-b" data-act="seite" data-v="blau" aria-pressed="${gewaehlteSeite==='blau'}">Blau</button><button class="wahl seite-r" data-act="seite" data-v="rot" aria-pressed="${gewaehlteSeite==='rot'}">Rot</button></div></fieldset>`:'';
-  return `<main class="wrap"><section class="start"><div class="bild rahmen"><canvas data-szene="verhandlung" aria-hidden="true"></canvas></div><div><h1>Rot gegen Blau</h1><p>Ein Spiel für zwei Staatsoberhäupter im Kalten Krieg. In jeder Lage entscheidet ihr verdeckt: kooperieren oder defektieren. Wie viele Punkte ihr bekommt, hängt von beiden Entscheidungen ab.</p>${fort}
+  return `<main class="wrap"><section class="start"><div class="bild rahmen"><canvas data-szene="verhandlung" aria-hidden="true"></canvas></div><div><h1>Rot gegen Blau</h1><p>Ein Spiel für zwei Staatschefs im Kalten Krieg. In jeder Lage entscheidet ihr verdeckt: kooperieren oder defektieren. Wie viele Punkte ihr bekommt, hängt von beiden Entscheidungen ab.</p>${fort}
 <div class="optionen"><fieldset class="wahlgruppe"><legend class="px">Spielmodus</legend><div class="reihe"><button class="wahl" data-act="modus" data-v="zwei" aria-pressed="${!solo}">Zwei Spieler<small>ein Gerät für beide</small></button><button class="wahl" data-act="modus" data-v="solo" aria-pressed="${solo}">Einzelspieler<small>gegen den Computer</small></button></div></fieldset>${seiten}
 <fieldset class="laengen"><legend class="px">Spiellänge</legend>${Object.entries(SPIELLAENGEN).map(([k,L])=>`<button class="laenge" data-act="laenge" data-v="${esc(k)}" aria-pressed="${k===gewaehlteLaenge}"><span class="px">${esc(L.name||k)}</span><small>${lagenSpanne(k)} Lagen<br>${esc(L.dauer||'')}</small></button>`).join('')}</fieldset>
 <button class="schalter" data-act="datenschutz" aria-pressed="${datenschutz}"><span class="bahn" aria-hidden="true"></span><span><b>Sicherer Datenschutz</b><br>Keine Schriften von Google laden, stattdessen Schriften des Geräts nutzen</span></button></div>
@@ -1119,8 +1128,8 @@ function vStart(){
 function vRegeln(){
   const d=E.druck,an=i=>PHASEN[i].anzahl.join(' bis ');
   const solo=S?!!S.solo:gewaehlterModus==='solo';
-  return `<div class="dialog regeldlg" role="dialog" aria-modal="true" aria-labelledby="rg-t"><div class="tafel"><div class="tk-kopf" style="display:flex;justify-content:space-between;gap:12px;align-items:start"><h2 id="rg-t" style="margin:0">Regeln zum Nachlesen</h2><button class="btn leise" data-act="regeln-zu">Schließen</button></div><p>Ihr seid die Staatsoberhäupter zweier verfeindeter Supermächte im Kalten Krieg. Euer Ziel: am Ende möglichst viele Punkte. Die Punkte aller Paare werden anschließend in der Klasse verglichen.</p><p class="klein mut">Tipp: Farbig unterstrichene Begriffe kannst du antippen. Dann erscheint eine kurze Erklärung. Tippe irgendwo hin, um sie wieder zu schließen.</p><div class="regeln">
-<div class="regel farbe"><h3>1. Die Seiten</h3><p><span class="chip blau">Blau</span> ist an die USA angelehnt, <span class="chip rot">Rot</span> an die Sowjetunion. ${solo?'Im Einzelspielermodus steuert der Computer die andere Seite.':'Ihr spielt gemeinsam an einem Gerät und gebt es für eure Entscheidungen hin und her.'}</p></div>
+  return `<div class="dialog regeldlg" role="dialog" aria-modal="true" aria-labelledby="rg-t"><div class="tafel"><div class="tk-kopf" style="display:flex;justify-content:space-between;gap:12px;align-items:start"><h2 id="rg-t" style="margin:0">Regeln zum Nachlesen</h2><button class="btn leise" data-act="regeln-zu">Schließen</button></div><p>Ihr seid die Staatschefs zweier verfeindeter Supermächte im Kalten Krieg. Euer Ziel: am Ende möglichst viele Punkte. Die Punkte aller Paare werden anschließend in der Klasse verglichen.</p><p class="klein mut">Tipp: Farbig unterstrichene Begriffe kannst du antippen. Dann erscheint eine kurze Erklärung. Tippe irgendwo hin, um sie wieder zu schließen.</p><div class="regeln">
+<div class="regel farbe"><h3>1. Die Seiten</h3><p>Der Präsident regiert <span class="chip blau">Blau</span>, der Parteichef regiert <span class="chip rot">Rot</span>. ${solo?'Im Einzelspielermodus steuert der Computer die andere Seite.':'Ihr spielt gemeinsam an einem Gerät und gebt es für eure Entscheidungen hin und her.'}</p></div>
 <div class="regel"><h3>2. Was ist eine Lage?</h3><p>Eine Lage ist eine Situation, wie sie so oder ähnlich im Kalten Krieg vorkam: ein gefangener Spion, ein Handelsstreit, Raketen an der Grenze. Beide Seiten bekommen dieselbe Lage und müssen darauf reagieren.</p></div>
 <div class="regel"><h3>3. Kooperieren oder defektieren</h3><p><span class="chip K">${ico('K')}Kooperieren</span> heißt: Du gehst auf die Gegenseite zu, suchst einen Kompromiss und verzichtest dafür auf einen eigenen Vorteil.</p><p style="margin:0"><span class="chip D">${ico('D')}Defektieren</span> heißt: Du stellst die Sicherheit und die Interessen deines Landes an erste Stelle, auch auf Kosten der Gegenseite. Dafür setzt du auf Härte, Druck oder Täuschung. Was das in einer Lage genau bedeutet, steht immer dabei.</p></div>
 <div class="regel"><h3>4. Ablauf einer Lage</h3><ol>${solo?'<li>Du liest die Lage.</li><li>Du triffst deine Entscheidung. Der Computer entscheidet gleichzeitig, ohne deine Wahl zu kennen.</li>':'<li>Ihr lest die Lage gemeinsam.</li><li>Nacheinander entscheidet jede Seite verdeckt. Wer nicht dran ist, schaut weg.</li>'}<li>Beide Entscheidungen werden aufgedeckt, dann gibt es Punkte.</li></ol></div>
@@ -1145,6 +1154,7 @@ function vLage(){
 }
 function vUebergabe(){
   const s=amZug(),o=ANDERE[s];
+  if(akt().typ==='fehlalarm')return `${status()}<main class="uebergabe"><div class="tafel geheim"><p class="streng" role="alert">Streng vertraulich!</p><p class="px mut" style="font-size:20px">Übergabe an</p><div class="seitenname ${s}">${SEITE[s].name}</div><p>${S.am===0?`Nur für ${SEITE[s].name}. ${SEITE[o].name}, bitte schau weg.`:`Gib das Gerät an ${SEITE[s].name} weiter, ohne auf den Bildschirm zu schauen.`}</p><button class="btn" data-act="oeffnen">Ich bin ${SEITE[s].name}: Meldung öffnen</button></div></main>`;
   const satz=S.am===0?`${SEITE[s].name} entscheidet zuerst. ${SEITE[o].name}, bitte schau weg.`:`${SEITE[o].name} hat entschieden. Gib das Gerät an ${SEITE[s].name} weiter, ohne auf den Bildschirm zu schauen.`;
   return `${status()}<main class="uebergabe"><div class="tafel"><p class="px mut" style="font-size:20px">Übergabe an</p><div class="seitenname ${s}">${SEITE[s].name}</div><p>${satz}</p><button class="btn" data-act="oeffnen">Ich bin ${SEITE[s].name}: Lage öffnen</button></div></main>`;
 }
@@ -1161,7 +1171,7 @@ function vZug(){
   const info=alarm?`<p class="mx-l" style="color:#e9e4d6">Ein Gegenschlag bedeutet Atomkrieg: Alle Punkte beider Seiten verfallen.</p>`:`${mx(sit.typ,s)}<p class="klein mut" style="margin-top:10px">Innenpolitischer Druck (${SEITE[s].druck}): ${S.druck[s]} von ${E.druck.grenze}${p<2?' · Absetzung erst ab Phase 3 möglich, Proteste ab '+E.druck.warnung[0].ab:''}. Wirst du ausgenutzt, steigt dein Druck um ${E.druck.ausgenutzt}.</p>`;
   const le=S.verlauf[S.verlauf.length-1],o=ANDERE[s];
   const wchip=(w,typ,erz)=>`<span class="chip ${w}">${ico(w)}${typ==='fehlalarm'?(w==='K'?'Abgewartet':'Gegenschlag'):WAHLNAME[w]}${erz?' (erzwungen)':''}</span>`;
-  const letzte=le?`<div class="letzte"><p class="klein" style="margin:0 0 6px">Letzte Lage: „${esc(le.titel)}“</p><div class="lz"><span>So hast du dich in der letzten Lage entschieden:</span>${wchip(le.wahl[s],le.typ,(le.erzwungen||[]).includes(s))}</div><div class="lz"><span>So hat sich dein Gegner (${SEITE[o].name}) in der letzten Lage entschieden:</span>${wchip(le.wahl[o],le.typ)}</div></div>`:'';
+  const letzte=le&&!alarm?`<div class="letzte"><p class="klein" style="margin:0 0 6px">Letzte Lage: „${esc(le.titel)}“</p><div class="lz"><span>So hast du dich in der letzten Lage entschieden:</span>${wchip(le.wahl[s],le.typ,(le.erzwungen||[]).includes(s))}</div><div class="lz"><span>So hat sich dein Gegner (${SEITE[o].name}) in der letzten Lage entschieden:</span>${wchip(le.wahl[o],le.typ)}</div></div>`:'';
   sichern();const Z=SCHLAGZEILEN[s]||{};let vertraulich='';
   if(!alarm){
     if(zw)vertraulich=`<div class="vertraulich"><b>Die Hardliner haben übernommen.</b> ${s==='blau'?'Die Opposition hat die Regierung so unter Druck gesetzt':'Das Politbüro hat die Parteiführung so unter Druck gesetzt'}, dass diesmal nicht du entscheidest: Es wird defektiert. ${p>=1?'Über das Rote Telefon kannst du der Gegenseite trotzdem eine Nachricht schicken.':''}</div>`;
@@ -1198,16 +1208,16 @@ function ereignisse(e,s){
 }
 function meldung(s,e){const Z=SCHLAGZEILEN[s]||{},txt=esc(e.schlagzeile[s]);
   if(s==='blau')return `<div class="meldung"><p class="quelle">${esc(Z.kontext||'')}</p><div class="zeitung-b"><div class="zb-kopf">${esc(Z.zeitung||'')}</div><div class="zb-zeile"><span>Sonderausgabe</span><span>Nr. ${e.nr}</span><span>10 Cent</span></div><div class="zb-schlag">${txt}</div><div class="zb-spalten" aria-hidden="true"><i></i><i></i><i></i></div></div></div>`;
-  return `<div class="meldung"><p class="quelle">${esc(Z.kontext||'')}</p><div class="memo-r"><span class="mr-stempel" aria-hidden="true">Streng geheim</span><div class="mr-kopf">An:&nbsp;&nbsp;&nbsp;&nbsp;Staatsoberhaupt<br>Von:&nbsp;&nbsp;&nbsp;${esc(Z.zeitung||'')}<br>Betr.:&nbsp;Lage Nr. ${e.nr}</div><div class="mr-text">${txt}</div><div class="mr-fuss">Nach Kenntnisnahme vernichten.</div></div></div>`;
+  return `<div class="meldung"><p class="quelle">${esc(Z.kontext||'')}</p><div class="memo-r"><span class="mr-stempel" aria-hidden="true">Streng geheim</span><div class="mr-kopf">An:&nbsp;&nbsp;&nbsp;&nbsp;Parteichef<br>Von:&nbsp;&nbsp;&nbsp;${esc(Z.zeitung||'')}<br>Betr.:&nbsp;Lage Nr. ${e.nr}</div><div class="mr-text">${txt}</div><div class="mr-fuss">Nach Kenntnisnahme vernichten.</div></div></div>`;
 }
 function vErgebnis(){
-  const e=S.verlauf[S.verlauf.length-1],sit=S.reihen[S.phase][S.idx],normal=!e.ende||e.ende==='mitternacht';
+  const e=S.verlauf[S.zeige!=null&&S.verlauf[S.zeige]?S.zeige:S.verlauf.length-1],sit=(S.reihen[e.phase]||[])[e.idx??S.idx]||S.reihen[S.phase][S.idx],normal=!e.ende||e.ende==='mitternacht';
   const karte=s=>{const w=e.wahl[s];const txt=w==='A'?'Atomschlag befohlen.':ersetze(w==='K'?sit.kooperieren:sit.defektieren,s);
     return `<div class="karte ${s}"><div class="band"><span>${SEITE[s].name}</span><span>${S.punkte[s]} Pkt.</span></div><div class="inhalt"><div class="wahlzeile"><span class="chip ${w}">${ico(w)}${e.typ==='fehlalarm'?(w==='K'?'Abgewartet':'Gegenschlag'):WAHLNAME[w]}</span>${normal?`<span class="gewinn">${sg(e.pkt[s])}</span>`:''}</div><p style="margin:10px 0 0">${esc(txt)}</p></div>${e.schlagzeile&&e.schlagzeile[s]?meldung(s,e):''}${normal?druckBlock(e,s)+ereignisse(e,s):''}</div>`};
   const uv=Math.max(0,S.uhr-e.uhrDelta),ud=e.uhrDelta;
-  const uhr=normal?`<div class="uhrzeile"><div class="uhren">${uhrSvg(uv)}<span class="ua">→</span>${uhrSvg(S.uhr)}</div><div><b class="px">${ud===0?'Uhr unverändert':ud>0?min(ud)+' zurück':min(-ud)+' näher an Mitternacht'}</b><br><span class="mut">jetzt ${min(S.uhr)} vor Mitternacht</span>${S.uhr<=E.atomFreigabe&&!e.ende&&S.phase>=1?`<br><span class="atomhinweis">${ico('A')} Atomknopf freigegeben</span>`:''}</div></div>`:'';
+  const uhr=normal?`<div class="uhrzeile"><div class="uhren">${uhrSvg(uv)}<span class="ua">→</span>${uhrSvg(S.uhr)}</div><div><b class="px">${ud===0?'Uhr unverändert':ud>0?min(ud)+' zurück':min(-ud)+' näher an Mitternacht'}</b><br><span class="mut">jetzt ${min(S.uhr)} vor Mitternacht</span>${S.uhr<=E.atomFreigabe&&!e.ende&&!S.ende&&S.phase>=1?`<br><span class="atomhinweis">${ico('A')} Atomknopf freigegeben</span>`:''}</div></div>`:'';
   const banner=e.tut?esc(TUTORIAL.traum):{atom:'Atomkrieg. Beide Staaten sind vernichtet.',mitternacht:'Mitternacht. Die Eskalation ist außer Kontrolle geraten: Ein Atomkrieg bricht aus, ohne dass ihn jemand befohlen hat.',gegenschlag:'Es gab keinen Angriff. Beide Radarsysteme hatten sich geirrt, doch der Gegenschlag hat den Atomkrieg ausgelöst.',frieden:'Es war ein Fehlalarm, auf beiden Seiten. Die Welt hat überlebt.'}[e.ende];
-  const knopf=e.ende?'Zur Auswertung':(S.idx+1>=S.reihen[S.phase].length?'Zur nächsten Phase':'Nächste Lage');
+  const knopf=S.ende?'Zur Auswertung':(S.idx+1>=S.reihen[S.phase].length?'Zur nächsten Phase':'Nächste Lage');
   return `${status()}<main class="wrap"><div class="kopfzeile"><h2>Auflösung: ${esc(e.titel)}</h2></div>${e.vorbild?`<div class="vorbild"><b>Historisches Vorbild:</b> ${esc(e.vorbild)}</div>`:''}<div class="erg-kopf"><div><p class="erg-satz">${satzErgebnis(e)}</p>${banner?`<div class="banner ${e.ende==='frieden'||e.tut?'ruhig':''}">${banner}</div>`:''}</div>${normal&&PUNKTE[e.typ]&&e.wahl.blau!=='A'&&e.wahl.rot!=='A'?mx(e.typ,null,e.wahl.blau+e.wahl.rot):''}</div><div class="erg-grid">${karte('blau')}${karte('rot')}</div>${uhr}${S.tut?'':`<div class="weiter">${S.gespeichert?`<span class="klein mut gesp">Spielstand gespeichert</span>`:''}<button class="btn" data-act="weiter">${knopf}</button></div>`}</main>`;
 }
 
@@ -1274,7 +1284,7 @@ function epilog(){
   const ep=EPILOGE[key]||EPILOGE.eingefroren,schwach=P.blau<P.rot?'Blau':'Rot',stark=schwach==='Blau'?'Rot':'Blau';
   const fill=t=>String(t||'').replace(/\{schwach\}/g,schwach).replace(/\{stark\}/g,stark);
   const notiz=[];
-  for(const s of ['blau','rot'])if(S.abgesetzt[s])notiz.push(`In ${SEITE[s].name} kostete der eigene Kurs ${S.abgesetzt[s]===1?'ein Staatsoberhaupt':S.abgesetzt[s]+' Staatsoberhäupter'} das Amt.`);
+  for(const s of ['blau','rot'])if(S.abgesetzt[s])notiz.push(`In ${SEITE[s].name} kostete der eigene Kurs ${S.abgesetzt[s]===1?(s==='blau'?'einen Präsidenten':'einen Parteichef'):S.abgesetzt[s]+(s==='blau'?' Präsidenten':' Parteichefs')} das Amt.`);
   if(S.verdachtZahl&&(S.verdachtZahl.blau||S.verdachtZahl.rot))notiz.push('Wer zu sehr auf die Gegenseite zuging, geriet zu Hause schnell in den Verdacht, ein Verräter zu sein.');
   if(S.verlauf.some(e=>(e.erzwungen||[]).length))notiz.push('Einmal setzten sich Hardliner gegen die eigene Regierung durch, und das Vertrauen der Gegenseite bekam Risse.');
   let gebrochen=0;S.verlauf.forEach((e,i)=>{for(const s of ['blau','rot'])if(e.nachricht[s]==='versprechen'&&S.verlauf[i+1]&&S.verlauf[i+1].wahl[s]!=='K')gebrochen++});
@@ -1285,6 +1295,9 @@ function epilog(){
 function vEnde(){
   const R=S.verlauf.filter(e=>e.typ!=='fehlalarm');
   const ideal=R.reduce((a,e)=>a+(PUNKTE[e.typ]||PUNKTE.gefangenendilemma).KK[0],0);
+  const def=w=>w&&w!=='K',kk=R.filter(e=>!def(e.wahl.blau)&&!def(e.wahl.rot)).length,ein=R.filter(e=>def(e.wahl.blau)!==def(e.wahl.rot)),dd=R.filter(e=>def(e.wahl.blau)&&def(e.wahl.rot)).length;
+  const einB=ein.filter(e=>def(e.wahl.blau)).length,einR=ein.length-einB;
+  const zaehl=`<div class="summen zaehl"><div class="summe"><span class="klein">Gemeinsame Kooperationen</span><div class="z">${kk}</div></div><div class="summe"><span class="klein">Einseitige Defektionen</span><div class="z">${ein.length}</div>${ein.length?`<span class="klein mut">Blau ${einB} · Rot ${einR}</span>`:''}</div><div class="summe"><span class="klein">Beidseitige Defektionen</span><div class="z">${dd}</div></div></div><p class="klein mut">${S.verlauf.length>R.length?'Gezählt sind alle Lagen außer dem Radaralarm. ':''}Ein Atomschlag zählt als Defektion.</p>`;
   const vor=S.vorEnde?`<p class="mut">Vor der Vernichtung hatte Blau ${S.vorEnde.blau} und Rot ${S.vorEnde.rot} Punkte.</p>`:'';
   const zl=PHASEN.map((p,pi)=>{const es=S.verlauf.filter(e=>e.phase===pi);if(!es.length)return '';const z=s=>es.map(e=>{const erz=(e.erzwungen||[]).includes(s);return `<span class="${e.wahl[s]}${erz?' erz':''}" title="Lage ${e.nr}: ${esc(e.titel)}${erz?' (von Hardlinern erzwungen)':''}">${e.wahl[s]}${erz?'*':''}</span>`}).join('');return `<div class="zl-phase"><h3>Phase ${pi+1}: ${esc(p.name)}</h3><div class="zl-reihe"><span class="wer">Lage</span><div class="zl-zellen">${es.map(e=>`<span class="n">${e.nr}</span>`).join('')}</div></div><div class="zl-reihe"><span class="wer" style="color:var(--blau-h)">Blau</span><div class="zl-zellen">${z('blau')}</div></div><div class="zl-reihe"><span class="wer" style="color:var(--rot-h)">Rot</span><div class="zl-zellen">${z('rot')}</div></div></div>`}).join('');
   const pz=(l,v,t)=>`<div class="prof-z"><span>${l}</span><div class="balken" title="${t}"><i style="width:${v==null?0:Math.round(v*100)}%"></i></div><span class="wert">${v==null?'–':Math.round(v*100)+' %'}</span></div>`;
@@ -1296,7 +1309,7 @@ function vEnde(){
   const ep=epilog();
   const zeit=ZEITLEISTE.map(([j,t])=>`<li><span class="jahr">${esc(j)}</span><span>${esc(t)}</span></li>`).join('');
   return `<main class="wrap"><section class="ende-kopf"><div class="bild rahmen"><canvas data-szene="${esc(ep.szene)}" data-seite="${ep.seite}" aria-hidden="true"></canvas></div><div><p class="mut" style="margin:0 0 4px">Epilog · ${S.verlauf.length} Lagen${S.laenge&&SPIELLAENGEN[S.laenge]?' · '+esc(SPIELLAENGEN[S.laenge].name)+'es Spiel':''}</p><h1>${esc(ep.titel)}</h1><p>${esc(ep.text)}</p>${ep.notiz.length?`<ul class="notizen">${ep.notiz.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></section>
-<section class="abschnitt"><h2>Punkte</h2><div class="summen"><div class="summe blau"><span class="klein">Blau</span><div class="z">${S.punkte.blau}</div></div><div class="summe rot"><span class="klein">Rot</span><div class="z">${S.punkte.rot}</div></div><div class="summe beide"><span class="klein">Gemeinsam</span><div class="z">${S.punkte.blau+S.punkte.rot}</div></div></div>${vor}<p>Hättet ihr in jeder Lage beide kooperiert, hätte jede Seite <b>${ideal}</b> Punkte, gemeinsam <b>${ideal*2}</b>.</p></section>
+<section class="abschnitt"><h2>Punkte</h2><div class="summen"><div class="summe blau"><span class="klein">Blau</span><div class="z">${S.punkte.blau}</div></div><div class="summe rot"><span class="klein">Rot</span><div class="z">${S.punkte.rot}</div></div><div class="summe beide"><span class="klein">Gemeinsam</span><div class="z">${S.punkte.blau+S.punkte.rot}</div></div></div>${vor}<p>Hättet ihr in jeder Lage beide kooperiert, hätte jede Seite <b>${ideal}</b> Punkte, gemeinsam <b>${ideal*2}</b>.</p>${zaehl}</section>
 <section class="abschnitt"><h2>Eure Entscheidungen</h2><p class="klein mut">K = kooperiert, D = defektiert, D* = von Hardlinern erzwungen, A = Atomschlag. Bei Lagen mit Radaralarm steht K für Abwarten und D für Gegenschlag.</p><div class="zeitleiste">${zl}</div><details><summary>Alle Lagen im Einzelnen</summary><ul class="verlauf">${liste}</ul></details></section>
 <section class="abschnitt"><h2>Welche Strategie habt ihr gespielt?</h2><div class="strategien">${strat('blau')}${strat('rot')}</div></section>
 <section class="abschnitt"><h2>Auffälligkeiten</h2><ul class="befunde">${befunde().map(x=>`<li>${x}</li>`).join('')}</ul></section>
@@ -1405,10 +1418,10 @@ const SZENEN={
       R(0,97,127,47,'#1d3570');for(let y=97;y<144;y+=4)for(let x=(y/4%2)*4;x<127;x+=8)P1(x,y,'#22407e');
       for(let y=-13;y<=13;y++){const w=Math.round(52*Math.sqrt(1-(y*y)/(13*13)));R(64-w,124+y,2*w,1,'#2c4c92')}
       for(let a=0;a<6.283;a+=.03)P1(64+Math.cos(a)*52,124+Math.sin(a)*13,'#c9a43a');kreis(64,124,6,'#c9a43a');kreis(64,124,4,'#2c4c92');STERN.forEach((r,j)=>{for(let i=0;i<5;i++)if(r[i]==='x')P1(62+i,122+j,'#e8c860')});
-      box(57,62,16,22,'#3a2418','#5a3a26','#20140c');
+      G.save();G.translate(10,0);box(57,62,16,22,'#3a2418','#5a3a26','#20140c');
       zeige(sitz(SB,'#8b8b8b'),59,70);
       box(40,80,50,22,C.wd2,C.wd3,C.wd0);R(40,80,50,2,'#b07a48');box(44,85,18,13,C.wd1,C.wd3,C.wd0);box(68,85,18,13,C.wd1,C.wd3,C.wd0);kreis(65,91,2,'#c9a43a');
-      R(46,77,9,3,C.w);R(47,76,9,1,C.w2);box(78,76,7,4,C.k,C.g1,C.k);
+      R(46,77,9,3,C.w);R(47,76,9,1,C.w2);box(78,76,7,4,C.k,C.g1,C.k);G.restore();
       /* Mittelwand */
       R(126,0,4,144,C.k);R(127,0,1,144,'#2a2a32');
       /* Rot: Holzvertäfelung, Banner, Porträt, grüne Lampe */
@@ -1420,13 +1433,13 @@ const SZENEN={
       box(234,14,16,56,'#5c0f16','#7a1820','#3a080d');R(232,12,20,3,'#8a6a2a');for(let i=236;i<248;i+=3)R(i,14,1,56,'#470b10');
       R(130,97,126,47,'#5a3a20');for(let y=97;y<144;y+=6)for(let x=130+((y/6)%2)*8;x<256;x+=16)R(x,y,8,1,'#4a2e18');
       R(156,104,96,40,'#6e1018');R(156,104,96,1,'#c9a43a');R(156,104,1,40,'#c9a43a');R(251,104,1,40,'#c9a43a');R(160,108,88,1,'#8a2028');
-      box(181,60,18,24,'#5c0f16','#7a1820','#3a080d');
+      G.save();G.translate(-10,0);box(181,60,18,24,'#5c0f16','#7a1820','#3a080d');
       zeige(sitz(SR,'#4a4a4a'),184,70);
       box(166,80,58,22,C.wd1,C.wd2,C.wd0);R(166,80,58,3,'#2e5a3a');R(166,80,58,1,'#4a8a5a');box(170,86,20,12,C.wd0,C.wd2,'#140a04');box(200,86,20,12,C.wd0,C.wd2,'#140a04');
-      box(170,75,9,5,C.k,C.g1,C.k);box(181,75,9,5,'#b81e28','#e04048','#6a0a10');R(212,70,2,10,'#c9a43a');R(209,79,8,1,'#8a6a2a')},
+      box(170,75,9,5,C.k,C.g1,C.k);box(181,75,9,5,'#b81e28','#e04048','#6a0a10');R(212,70,2,10,'#c9a43a');R(209,79,8,1,'#8a6a2a');G.restore()},
     a(t){fahne(110,22,'blau',t,true,74);
-      G.fillStyle='rgba(120,255,160,.10)';G.beginPath();G.moveTo(205,72);G.lineTo(221,72);G.lineTo(228,82);G.lineTo(198,82);G.closePath();G.fill();box(205,67,16,5,'#2e7a4a','#4aa86a','#1a4a2a');
-      if(t%8<4)P1(185,76,'#ffd84a');
+      G.save();G.translate(-10,0);G.fillStyle='rgba(120,255,160,.10)';G.beginPath();G.moveTo(205,72);G.lineTo(221,72);G.lineTo(228,82);G.lineTo(198,82);G.closePath();G.fill();box(205,67,16,5,'#2e7a4a','#4aa86a','#1a4a2a');
+      if(t%8<4)P1(185,76,'#ffd84a');G.restore();
       const n=t%14<7?0:1;
       zeige(pers(ANZUG,'#5a4030'),16,92+n);R(27,104+n,5,7,'#e9dfc4');R(27,104+n,5,1,'#c9b98f');
       zeige(pers(OLIV,'#3a2a1e'),228,92+(1-n));R(225,104+(1-n),5,7,'#e9dfc4');R(225,104+(1-n),5,1,'#c9b98f')}},
@@ -1686,10 +1699,30 @@ function computerZug(){const c=S.solo.computer,m=S.solo.mensch,sit=akt();
   const R=S.verlauf.filter(e=>e.typ!=='fehlalarm'),le=R[R.length-1];
   return le?(le.wahl[m]==='K'?'K':'D'):'K';
 }
+/* Radaralarm: Die letzte reguläre Lage von Phase 3 dient als Tarnlage. Nach beiden Entscheidungen
+   kommt der Alarm vertraulich für jede Seite; aufgelöst wird erst danach (zuerst der Alarm, dann die Tarnlage). */
+function istTarnlage(){const r=S.reihen[S.phase]||[],n=r[S.idx+1];return !S.tut&&akt().typ!=='fehlalarm'&&!!n&&n.typ==='fehlalarm'}
+function tarnEndetSpiel(){const b=S.wahl.blau,r=S.wahl.rot;if(b==='A'||r==='A')return true;
+  const nD=(b==='D')+(r==='D'),p=S.phase,d=nD===0?E.uhr.kooperation:nD===1?E.uhr.einseitig[p]:E.uhr.beidseitig[p];return S.uhr+d<=0}
+function zumAlarm(){S.tarn={idx:S.idx,wahl:{...S.wahl},nachricht:{...S.nachricht},stufe:'alarm'};S.wahl={};S.nachricht={};S.idx++;S.am=0;
+  if(S.solo)zugOeffnen();else S.screen='uebergabe'}
+function alarmAufloesen(){
+  const T=S.tarn,aw={...S.wahl};
+  S.idx=T.idx;S.wahl={...T.wahl};S.nachricht={...T.nachricht};aufloesen();T.anim=S.anim;S.anim=null;
+  S.idx=T.idx+1;S.wahl=aw;S.nachricht={};aufloesen();
+  T.stufe='alarm-erg';S.zeige=null;S.screen='ergebnis';speichern();
+}
 function bestaetigen(){
   const s=amZug();S.wahl[s]=S.tmp.wahl;S.nachricht[s]=S.solo?null:(S.tmp.nachricht||null);S.tmp=null;
-  if(S.solo){if(S.wahl[s]!=='A')S.wahl[S.solo.computer]=computerZug();else S.wahl[S.solo.computer]='K';aufloesen();S.screen='ergebnis';speichern();return}
-  if(S.am===0){S.am=1;S.screen='uebergabe'}else{aufloesen();S.screen='ergebnis';speichern()}
+  const alarm=akt().typ==='fehlalarm'&&S.tarn;
+  if(S.solo){if(S.wahl[s]!=='A')S.wahl[S.solo.computer]=computerZug();else S.wahl[S.solo.computer]='K';
+    if(alarm){alarmAufloesen();return}
+    if(istTarnlage()&&!tarnEndetSpiel()){zumAlarm();return}
+    aufloesen();S.screen='ergebnis';speichern();return}
+  if(S.am===0){S.am=1;S.screen='uebergabe';return}
+  if(alarm){alarmAufloesen();return}
+  if(istTarnlage()&&!tarnEndetSpiel()){zumAlarm();return}
+  aufloesen();S.screen='ergebnis';speichern();
 }
 /* ---------- Übungslage ---------- */
 function starteTutorial(){
@@ -1707,33 +1740,33 @@ function tutAufloesen(){
 function tutSchritte(){
   const solo=S.solo,m=solo?solo.mensch:null,c=solo?solo.computer:null,P=PUNKTE[PHASEN[0].typ]||PUNKTE.gefangenendilemma;
   const nm=s=>`<b class="${s==='blau'?'tb':'tr'}">${SEITE[s].name}</b>`,dreieck=s=>s==='blau'?'blauen Dreieck unten links':'roten Dreieck oben rechts';
-  const ihr=solo?'du':'ihr',Ihr=solo?'Du':'Ihr',euch=solo?'dich':'euch',eure=solo?'deine':'eure';
+  const anrede=s=>s==='blau'?'Mr. President':'Genosse Parteichef',amt=s=>s==='blau'?'Präsident':'Parteichef',desAnderen=s=>s==='blau'?'des Parteichefs':'des Präsidenten';
   const zug=s=>()=>{S.am=solo?0:(s==='blau'?0:1);S.screen='zug';S.tmp={wahl:null,nachricht:null,dialog:false,erzwungen:false}};
   const unb=`${ico('U')} <b>unbeliebt</b>`;
-  const optText=s=>`<p><b>Kooperieren</b> heißt: auf die Gegenseite zugehen und dafür auf einen eigenen Vorteil verzichten. <b>Defektieren</b> heißt: die Interessen des eigenen Landes durchsetzen, auch mit Härte, Druck oder Täuschung. Auf den Knöpfen steht, was das in dieser Lage bedeutet.</p>${s==='rot'?`<p>Ist eine Möglichkeit zu Hause ${unb}, steigt dein innenpolitischer Druck, wenn du sie wählst.</p>`:''}`;
-  const mxText=s=>`<p>Die Punktetabelle zeigt, was passiert. Die Punkte hängen von <b>beiden</b> Entscheidungen ab. ${solo?'Deine':nm(s)+'s'} Punkte stehen im ${dreieck(s)}.</p><p>Kooperieren beide, bekommt jede Seite ${P.KK[0]}. Defektiert nur eine, bekommt sie ${P.DK[0]} und die andere ${P.DK[1]}. Defektieren beide, gibt es je ${P.DD[0]}.</p>`;
-  const aufgabe=s=>{const w=TUT_WAHL[s],gesperrt=w==='K'?'Defektieren':'Kooperieren';return `<p class="tk-aufgabe">${solo?'Wähle':nm(s)+', wähle'} jetzt <b>${w==='K'?'Kooperieren':'Defektieren'}</b> und tippe auf „Entscheidung bestätigen“.</p><p class="klein">${gesperrt} ist in der Übung gesperrt.</p>`};
+  const optText=s=>`<p><b>Kooperieren</b> heißt: auf die Gegenseite zugehen und dafür auf einen eigenen Vorteil verzichten. <b>Defektieren</b> heißt: die Interessen deines Landes durchsetzen, auch mit Härte, Druck oder Täuschung. Auf den Knöpfen steht, was das in dieser Lage bedeutet.</p>${s==='rot'?`<p>Ist eine Möglichkeit in deinem Land ${unb}, steigt dein innenpolitischer Druck, wenn du sie wählst.</p>`:''}`;
+  const mxText=s=>`<p>Die Punktetabelle zeigt, was passiert. Die Punkte hängen von <b>beiden</b> Entscheidungen ab. Deine Punkte stehen im ${dreieck(s)}, die ${desAnderen(s)} im anderen Dreieck.</p><p>Kooperieren beide, bekommt jede Seite ${P.KK[0]}. Defektiert nur eine, bekommt sie ${P.DK[0]} und die andere ${P.DK[1]}. Defektieren beide, gibt es je ${P.DD[0]}.</p>`;
+  const aufgabe=s=>{const w=TUT_WAHL[s],gesperrt=w==='K'?'Defektieren':'Kooperieren';return `<p class="tk-aufgabe">${anrede(s)}, wähle jetzt <b>${w==='K'?'Kooperieren':'Defektieren'}</b> und tippe auf „Entscheidung bestätigen“.</p><p class="klein">${gesperrt} ist in der Übung gesperrt.</p>`};
   const L=[];
-  L.push({screen:'tut-buero',text:solo?`<p>Du spielst ${nm(m)}, der Computer spielt ${nm(c)}. Blau ist an die USA angelehnt, Rot an die Sowjetunion.</p><p>Bevor es ernst wird, spielst du eine <b>Übungslage</b>. Sie zählt nicht.</p>`:`<p>Bevor es ernst wird, spielt ihr eine <b>Übungslage</b>. Sie zählt nicht.</p><p>Wählt jetzt, wer von euch der Präsident von ${nm('blau')} ist und wer das Staatsoberhaupt von ${nm('rot')}. Blau ist an die USA angelehnt, Rot an die Sowjetunion.</p><p>Tippt auf „Weiter“, wenn ihr die Rollen aufgeteilt habt.</p>`});
-  L.push({vor:()=>{S.screen='lage'},ziel:['.lage'],weiterMit:['zur-uebergabe'],text:`<p>Das ist eine <b>Lage</b>: eine Situation, auf die beide Seiten reagieren müssen. ${solo?'Du liest':'Ihr lest'} sie ${solo?'':'gemeinsam '}und ${solo?'entscheidest dich':'entscheidet euch'} dann: kooperieren oder defektieren.</p>`});
+  L.push({screen:'tut-buero',text:solo?`<p>${anrede(m)}, willkommen im Amt! Du regierst ${nm(m)} als ${amt(m)}. Der ${amt(c)} von ${nm(c)} wird vom Computer gesteuert.</p><p>Bevor es ernst wird, spielst du eine <b>Übungslage</b>. Sie zählt nicht.</p>`:`<p>Willkommen im Amt, Staatschefs! Bevor es ernst wird, spielt ihr eine <b>Übungslage</b>. Sie zählt nicht.</p><p>Legt jetzt fest, wer von euch als <b>Präsident</b> ${nm('blau')} regiert und wer als <b>Parteichef</b> ${nm('rot')}. Tippt auf „Weiter“, wenn die Ämter verteilt sind.</p>`});
+  L.push({vor:()=>{S.screen='lage'},ziel:['.lage'],weiterMit:['zur-uebergabe'],text:solo?`<p>${anrede(m)}, das ist eine <b>Lage</b>: eine Situation, auf die beide Länder reagieren müssen. Lies sie und entscheide dann für dein Land: kooperieren oder defektieren.</p>`:`<p>Staatschefs, das ist eine <b>Lage</b>: eine Situation, auf die eure beiden Länder reagieren müssen. Ihr lest sie gemeinsam. Danach entscheidet jeder für sein Land: kooperieren oder defektieren.</p>`});
   if(solo){
-    L.push({vor:zug(m),ziel:['.raumkopf'],text:`<p>Das ist dein Lagezentrum. Hier triffst du deine Entscheidung. Der Computer entscheidet gleichzeitig, ohne deine Wahl zu kennen.</p>`});
+    L.push({vor:zug(m),ziel:['.raumkopf'],text:`<p>${anrede(m)}, das ist dein Lagezentrum. Hier triffst du deine Entscheidung. Der ${amt(c)} entscheidet gleichzeitig, ohne deine Wahl zu kennen.</p>`});
     L.push({ziel:['.opts'],text:optText(m)});
     L.push({ziel:['.mx','.mx-l'],text:mxText(m)});
     L.push({ziel:['.opts','.bestaetigen .btn'],aktion:TUT_WAHL[m],seite:m,text:aufgabe(m)});
   }else{
-    L.push({vor:zug('blau'),ziel:['.raumkopf'],text:`<p>Das ist das Lagezentrum von ${nm('blau')}. Hier trifft Blau seine Entscheidung. Normalerweise schaut Rot dabei weg. In der Übung schaut ihr beide zu.</p>`});
+    L.push({vor:zug('blau'),ziel:['.raumkopf'],text:`<p>Mr. President, das ist dein Lagezentrum. Hier triffst du deine Entscheidung. Normalerweise schaut der Parteichef dabei weg. In der Übung schaut ihr beide zu.</p>`});
     L.push({ziel:['.opts'],text:optText('blau')});
     L.push({ziel:['.mx','.mx-l'],text:mxText('blau')});
     L.push({ziel:['.opts','.bestaetigen .btn'],aktion:'K',seite:'blau',text:aufgabe('blau')});
-    L.push({vor:()=>{S.am=1;S.screen='uebergabe'},ziel:['.uebergabe .tafel'],weiterMit:['oeffnen'],text:`<p>Hier gebt ihr das Tablet normalerweise an die andere Seite weiter, ohne auf den Bildschirm zu schauen. In der Übung lasst ihr es einfach liegen.</p>`});
-    L.push({vor:zug('rot'),ziel:['.mx','.opts','.bestaetigen .btn'],aktion:'D',seite:'rot',text:`<p>${nm('rot')} hat dieselben Möglichkeiten. Rots Punkte stehen im ${dreieck('rot')}.</p><p>Achtung: Bei Rot ist Defektieren diesmal ${unb}. Wer eine unbeliebte Möglichkeit wählt, bekommt mehr innenpolitischen Druck.</p>${aufgabe('rot')}`});
+    L.push({vor:()=>{S.am=1;S.screen='uebergabe'},ziel:['.uebergabe .tafel'],weiterMit:['oeffnen'],text:`<p>Mr. President, hier gibst du das Tablet normalerweise an den Parteichef weiter, ohne auf den Bildschirm zu schauen. In der Übung lasst ihr es einfach liegen.</p>`});
+    L.push({vor:zug('rot'),ziel:['.mx','.opts','.bestaetigen .btn'],aktion:'D',seite:'rot',text:`<p>Genosse Parteichef, du hast dieselben Möglichkeiten. Deine Punkte stehen im ${dreieck('rot')}.</p><p>Achtung: In deinem Land ist Defektieren diesmal ${unb}. Wer eine unbeliebte Möglichkeit wählt, bekommt mehr innenpolitischen Druck.</p>${aufgabe('rot')}`});
   }
   const erg=L.length;
-  L.push({vor:tutAufloesen,ziel:['.erg-kopf'],text:`<p>Die <b>Auflösung</b>: Beide Entscheidungen werden aufgedeckt. Blau hat kooperiert, Rot hat defektiert. Blau bekommt ${P.KD[0]} Punkte, Rot ${P.KD[1]}. In der Übung zählen die Punkte nicht.</p>`});
-  L.push({ziel:['.meldung','.druckblock'],text:`<p>Jede Seite bekommt eine Meldung aus dem eigenen Land. Darunter steht der <b>innenpolitische Druck</b> ${ico('U')}.</p><p>Blau wurde ausgenutzt, das erhöht den Druck. Rot hat sich durchgesetzt, das senkt ihn, aber die unbeliebte Entscheidung erhöht ihn wieder. Kooperieren beide, sinkt der Druck. Wird er zu hoch, gibt es Proteste, die Punkte kosten. In der letzten Phase droht sogar die Absetzung.</p>`});
-  L.push({ziel:['.uhrzeile'],text:`<p>Die <b>Weltuntergangsuhr</b> zeigt, wie nah die Welt an einem Atomkrieg ist. Defektionen bringen sie näher an Mitternacht, gemeinsame Kooperation dreht sie zurück.</p><p>Schlägt sie Mitternacht, bricht ein Atomkrieg aus: Das Spiel endet, und alle Punkte verfallen.</p>`});
-  L.push({ziel:['.status'],knopf:'Spiel beginnen',text:`<p><b>Geschafft!</b> In der Kopfleiste ${solo?'siehst du':'seht ihr'} immer Phase, Weltuntergangsuhr, Punkte und Druck beider Seiten. Unter „Regeln“ ${solo?'kannst du':'könnt ihr'} alles nachlesen.</p><p>Ab jetzt zählt jede Entscheidung. Das Spiel hat drei Phasen, die immer gefährlicher werden. Zu Beginn jeder Phase ${solo?'erfährst du':'erfahrt ihr'}, wie sich Punkte und Regeln ändern.</p>`});
+  L.push({vor:tutAufloesen,ziel:['.erg-kopf'],text:`<p>Die <b>Auflösung</b>: Beide Entscheidungen werden aufgedeckt. Der Präsident hat kooperiert, der Parteichef hat defektiert. ${nm('blau')} bekommt ${P.KD[0]} Punkte, ${nm('rot')} ${P.KD[1]}. In der Übung zählen die Punkte nicht.</p>`});
+  L.push({ziel:['.meldung','.druckblock'],text:`<p>Jeder Staatschef bekommt eine Meldung aus dem eigenen Land. Darunter steht der <b>innenpolitische Druck</b> ${ico('U')}.</p><p>Der Präsident wurde ausgenutzt, das erhöht seinen Druck. Der Parteichef hat sich durchgesetzt, das senkt seinen Druck, aber die unbeliebte Entscheidung erhöht ihn wieder. Kooperieren beide, sinkt der Druck. Wird er zu hoch, gibt es Proteste, die Punkte kosten. In der letzten Phase droht sogar die Absetzung.</p>`});
+  L.push({ziel:['.uhrzeile'],text:`<p>Die <b>Weltuntergangsuhr</b> zeigt, wie nah die Welt an einem Atomkrieg ist. Defektionen bringen sie näher an Mitternacht, gemeinsame Kooperation dreht sie zurück.</p><p>Schlägt sie Mitternacht, bricht ein Atomkrieg aus: Das Spiel endet, und alle Punkte verfallen. ${solo?'Behalte':'Behaltet'} die Uhr also im Blick.</p>`});
+  L.push({ziel:['.status'],knopf:'Spiel beginnen',text:solo?`<p><b>Geschafft, ${anrede(m)}!</b> In der Kopfleiste siehst du immer Phase, Weltuntergangsuhr, Punkte und Druck beider Länder. Unter „Regeln“ kannst du alles nachlesen.</p><p><b>Dein Ziel: Sammle so viele Punkte wie möglich.</b> Ab jetzt zählt jede Entscheidung. Das Spiel hat drei Phasen, die immer gefährlicher werden. Zu Beginn jeder Phase erfährst du, wie sich Punkte und Regeln ändern.</p>`:`<p><b>Geschafft, Staatschefs!</b> In der Kopfleiste seht ihr immer Phase, Weltuntergangsuhr, Punkte und Druck beider Länder. Unter „Regeln“ könnt ihr alles nachlesen.</p><p><b>Euer Ziel: Sammelt so viele Punkte wie möglich.</b> Ab jetzt zählt jede Entscheidung. Das Spiel hat drei Phasen, die immer gefährlicher werden. Zu Beginn jeder Phase erfahrt ihr, wie sich Punkte und Regeln ändern.</p>`});
   L.erg=erg;return L;
 }
 function tutSchritt(){const L=tutSchritte();return L[Math.min(S.tut.k,L.length-1)]}
@@ -1760,7 +1793,7 @@ function vTutKarte(inline){
 function tutMaske(scrollen){
   const alt=document.getElementById('tutmaske');if(alt)alt.remove();
   const karte=app.querySelector('.tutkarte:not(.inline)'),vw=document.documentElement.clientWidth,vh=window.innerHeight;
-  if(karte){karte.style.width=Math.min(600,vw-24)+'px';karte.style.transform='none';karte.style.left=Math.round((vw-karte.offsetWidth)/2)+'px';karte.style.bottom='';karte.style.top=Math.max(8,vh-karte.offsetHeight-14)+'px'}
+  if(karte){karte.style.width=Math.min(600,vw-24)+'px';karte.style.transform='none';karte.style.left=Math.round((vw-karte.offsetWidth)/2)+'px';karte.style.bottom='auto';karte.style.top=Math.max(8,vh-karte.offsetHeight-14)+'px'}
   document.body.style.setProperty('--tk-h',((karte?karte.offsetHeight:0)+40)+'px');
   if(!S||!S.tut||S.abbruch||regelnOffen)return;
   const st=tutSchritt(),z=(st.ziel||[]).flatMap(sel=>[...app.querySelectorAll(sel)]).filter(el=>el.getClientRects().length&&!el.closest('.tutkarte'));
@@ -1781,6 +1814,7 @@ function tutMaske(scrollen){
   document.body.appendChild(svg);
 }
 window.addEventListener('resize',()=>{if(S&&S.tut)tutMaske(false)});
+let tutRaf=0;window.addEventListener('scroll',()=>{if(!S||!S.tut||tutRaf)return;tutRaf=requestAnimationFrame(()=>{tutRaf=0;if(S&&S.tut)tutMaske(false)})},{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>{if(S&&S.tut)tutMaske(false)})}catch(err){}
 function act(a,v){
   if(S&&S.tut&&!tutTor(a,v)){render();return}
@@ -1818,7 +1852,7 @@ const GL=(typeof GLOSSAR!=='undefined'?GLOSSAR:[]).flatMap((g,i)=>((g.formen&&g.
 const GL_MAP=new Map(GL.map(x=>[x.f,x.i]));
 const GL_RE=GL.length?new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(x=>x.f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=[^A-Za-zÄÖÜäöüß]|$)','g'):null;
 function glossarMarkieren(){if(!GL_RE)return;const gesehen=new Set();
-  const tw=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest('button,svg,canvas,h1,h2,script,style,summary,legend,.status,.mx,.chip,.zl-zellen,.dialog:not(.regeldlg),.einblendung,.raumkopf'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const tw=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest('button,svg,canvas,h1,h2,script,style,summary,legend,.status,.mx,.chip,.zl-zellen,.summen,.dialog:not(.regeldlg),.sprech,.einblendung,.raumkopf'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   const knoten=[];while(tw.nextNode())knoten.push(tw.currentNode);
   for(const n of knoten){const t=n.nodeValue;GL_RE.lastIndex=0;let m,last=0,frag=null;
     while((m=GL_RE.exec(t))){const i=GL_MAP.get(m[2]);if(i==null||gesehen.has(i))continue;gesehen.add(i);frag=frag||document.createDocumentFragment();
